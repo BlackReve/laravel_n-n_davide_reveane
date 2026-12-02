@@ -1,0 +1,46 @@
+/* Niente immagini: uso dei gradienti che ricordano i cieli al tramonto degli anime */
+
+.header{
+    /* sole arancione (stile Naruto / Dragon Ball) su un cielo notturno che sfuma nel rosa */
+    background:
+        radial-gradient(circle at 50% 75%, #ff9f1c 0, #ff7a00 12%, transparent 12.3%),
+        linear-gradient(180deg, #1a1446 0%, #4b2a7b 45%, #c2366b 75%, #ff7a59 100%);
+    height: 95vh;
+}
+
+/* articles */
+.articles{
+    background: linear-gradient(180deg, #1a1446 0%, #4b2a7b 50%, #c2366b 100%);
+    min-height: 100vh;
+    background-attachment: fixed;
+}
+
+.cardImg{
+    height: 350px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* contatti */
+.contacts{
+    background: linear-gradient(180deg, #1a1446 0%, #4b2a7b 50%, #c2366b 100%);
+    min-height: 100vh;
+    background-attachment: fixed;
+}
+
+.box{
+    border: dotted white 2px;
+    min-height: 250px;
+    max-width: 250px;
+    transition: all, 0.5s;
+    cursor:pointer;
+}
+
+.box:hover{
+    border: 3px solid white;
+    transform: translateY(-10px);
+}
+
+.icon{
+    font-size: 50px;
+}
