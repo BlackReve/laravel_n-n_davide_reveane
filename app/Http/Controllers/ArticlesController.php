@@ -105,4 +105,21 @@ class ArticlesController extends Controller
 
         return redirect()->route('articles.show', $article)->with('successMessage', 'Hai correttamente modificato l\'articolo');
     }
+
+    /**
+     * Destroy: elimina l'articolo, la sua locandina e i collegamenti con i tag.
+     */
+    public function destroy(Article $article): RedirectResponse
+    {
+        // detach() senza parametri toglie dalla pivot article_tag tutte le righe di questo articolo
+        $article->tags()->detach();
+
+        if ($article->img) {
+            Storage::disk('public')->delete($article->img);
+        }
+
+        $article->delete();
+
+        return redirect()->route('articles.index')->with('successMessage', 'Hai correttamente eliminato l\'articolo');
+    }
 }

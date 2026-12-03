@@ -77,4 +77,39 @@ class ArticleTagTest extends TestCase
         // lato inverso della Many-to-Many
         $this->get(route('articles.byTag', $fantasy))->assertSee('Titolo modificato');
     }
+
+    public function test_si_puo_eliminare_un_articolo(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('images/locandina.jpg', 'contenuto');
+        $article = Article::factory()->create(['img' => 'images/locandina.jpg']);
+        $tag = Tag::create(['name' => 'Mecha']);
+        $article->tags()->attach($tag);
+
+        $this->get(route('articles.show', $article))->assertSee('Elimina');
+
+        $this->delete(route('articles.destroy', $article))->assertRedirect(route('articles.index'));
+
+        $this->assertDatabaseMissing('articles', ['id' => $article->id]);
+        $this->assertDatabaseMissing('article_tag', ['article_id' => $article->id]);
+        Storage::disk('public')->assertMissing('images/locandina.jpg');
+        // il tag resta, perde solo il collegamento
+        $this->assertDatabaseHas('tags', ['id' => $tag->id]);
+    }
+
+    public function test_si_puo_eliminare_un_tag(): void
+    {
+        $article = Article::factory()->create();
+        $tag = Tag::create(['name' => 'Isekai']);
+        $article->tags()->attach($tag);
+
+        $this->get(route('tags.create'))->assertSee('Elimina');
+
+        $this->delete(route('tags.destroy', $tag))->assertRedirect(route('tags.create'));
+
+        $this->assertDatabaseMissing('tags', ['id' => $tag->id]);
+        $this->assertDatabaseMissing('article_tag', ['tag_id' => $tag->id]);
+        // l'articolo resta, perde solo il tag
+        $this->assertDatabaseHas('articles', ['id' => $article->id]);
+    }
 }

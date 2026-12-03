@@ -27,14 +27,22 @@
                 </form>
 
                 <h4 class="mt-5">Tag esistenti:</h4>
-                <ul>
+                <ul class="list-group">
                     @forelse ($tags as $tag)
-                        <li>
-                            <a href="{{ route('articles.byTag', $tag) }}">#{{ $tag->name }}</a>
-                            ({{ $tag->articles_count }} articoli)
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>
+                                <a href="{{ route('articles.byTag', $tag) }}">#{{ $tag->name }}</a>
+                                ({{ $tag->articles_count }} articoli)
+                            </span>
+                            <form action="{{ route('tags.destroy', $tag) }}" method="POST"
+                                onsubmit="return confirm('Sei sicuro di voler eliminare il tag #{{ $tag->name }}? Gli articoli non verranno eliminati.');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm">Elimina</button>
+                            </form>
                         </li>
                     @empty
-                        <li>Non ci sono ancora tag.</li>
+                        <li class="list-group-item">Non ci sono ancora tag.</li>
                     @endforelse
                 </ul>
             </div>

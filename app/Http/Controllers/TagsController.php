@@ -31,4 +31,17 @@ class TagsController extends Controller
 
         return redirect()->route('tags.create')->with('successMessage', 'Hai correttamente creato il tag');
     }
+
+    /**
+     * Destroy: elimina il tag. Gli articoli restano, perdono solo il collegamento con questo tag.
+     */
+    public function destroy(Tag $tag): RedirectResponse
+    {
+        // Prima stacco il tag da tutti gli articoli (righe della pivot), poi lo elimino
+        $tag->articles()->detach();
+
+        $tag->delete();
+
+        return redirect()->route('tags.create')->with('successMessage', 'Hai correttamente eliminato il tag');
+    }
 }

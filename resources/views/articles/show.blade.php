@@ -32,6 +32,12 @@
                 <div class="d-flex gap-2 mt-4">
                     <a href="{{ route('articles.index') }}" class="btn btn-secondary">Torna agli articoli</a>
                     <a href="{{ route('articles.edit', $article) }}" class="btn btn-warning">Modifica</a>
+                    <form action="{{ route('articles.destroy', $article) }}" method="POST"
+                        onsubmit="return confirm('Sei sicuro di voler eliminare questo articolo?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger">Elimina</button>
+                    </form>
                 </div>
             </div>
         </div>
